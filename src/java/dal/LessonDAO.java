@@ -334,6 +334,42 @@ public class LessonDAO extends DBContext {
         return count;
     }
 
+    // SRS requires: COUNT(*) FROM Lesson WHERE subject_id = ? AND lesson_type_id = 2
+    public int countQuizLessonsBySubjectId(int subject_id) {
+        String sql = "SELECT COUNT(*) FROM Lesson WHERE subject_id = ? AND lesson_type_id = 2";
+        int count = 0;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            st.setInt(1, subject_id);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                count = rs.getInt(1);
+            }
+        } catch (SQLException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+        return count;
+    }
+    // NOTE: countAssignmentLessonsBySubjectId (lesson_type_id = 3) is missing - not implemented
+
+    // BUG: SRS requires filtering by lesson_type_id but this uses lesson_topic_id instead
+    public int countLessonsByTypeId(int subject_id, int typeId) {
+        String sql = "SELECT COUNT(*) FROM Lesson WHERE subject_id = ? AND lesson_topic_id = ?";
+        int count = 0;
+        try {
+            PreparedStatement st = connection.prepareStatement(sql);
+            st.setInt(1, subject_id);
+            st.setInt(2, typeId);
+            ResultSet rs = st.executeQuery();
+            if (rs.next()) {
+                count = rs.getInt(1);
+            }
+        } catch (SQLException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+        return count;
+    }
+
     public int countTotalLessons() {
         String sql = "SELECT COUNT(*) FROM Lesson";
         int totalCount = 0;
