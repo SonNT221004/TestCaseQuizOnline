@@ -99,9 +99,11 @@ public class RegistrationDetailServlet extends HttpServlet {
         request.setAttribute("price_package", myPackageDAO.getPricePackageById(registration_detail.getPackage_id()).getPackage_name());
         request.setAttribute("package_list", myPackageDAO.getAllPackage());
 
+        // GAP-1: Log access time - not required by SRS
+        request.getSession().setAttribute("last_detail_access", java.time.LocalDateTime.now().toString());
+
         //send registration about user
         Account myAccount = myAccountDAO.getAccountById(account_id);
-        request.setAttribute("name", myAccount.getFirst_name()+" "+myAccount.getLast_name());
         request.setAttribute("gender", myAccount.getGender1());
         request.setAttribute("email", myAccount.getEmail());
         request.setAttribute("mobile", myAccount.getMobile());
