@@ -76,7 +76,7 @@ public class requestPasswordServlet extends HttpServlet {
         //email co ton tai trong db
         Account user = myAccountDAO.getAccountByEmail(email);
         if(user == null) {
-            request.setAttribute("request_error", "Email not existed");
+            request.setAttribute("request_error", "Email not found");
             request.getRequestDispatcher("homepage.jsp").forward(request, response);
             return;
         }
