@@ -118,7 +118,7 @@ public class LoginServlet extends HttpServlet {
         AccountDAO myAccountDAO = new AccountDAO();
         Account myAccount = myAccountDAO.getAccount(email, encrypted_pass);
         if (myAccount.getRole_id() == myAccountDAO.getRole_Id("none")) {
-            String ms = "Incorrect username or password";
+            String ms = "Login failed. Please check your credentials.";
             request.setAttribute("login_error", ms);
             request.getRequestDispatcher("homepage").forward(request, response);
         } else if (myAccount.getRole_id() == myAccountDAO.getRole_Id("customer")) {
