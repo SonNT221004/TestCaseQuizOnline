@@ -168,7 +168,7 @@
                                         <div class="widget">
                                             <h6 class="widget-title">Search</h6>
                                             <div class="search-bx style-1">
-                                                <form role="search" method="get" action="blog_list">
+                                                <form role="search" method="post" action="blog_list">
                                                     <div class="input-group">
                                                         <input name="keyword" value="${param.keyword != null ? param.keyword : ''}" class="form-control" placeholder="Enter your keywords..." type="text" id="output" style="width: 80%;">
                                                         <span class="input-group-btn">
@@ -197,7 +197,7 @@
 
                                             <br>
                                             <!-- Danh sÃ¡ch cÃ¡c categories -->
-                                           <form role="search" method="get" action="searchByCategory" id="category_form"> <!-- ??m b?o ?i?u này tr? ??n endpoint chính xác -->
+                                           <form role="search" method="get" action="searchByCategory" id="category_form"> <!-- ??m b?o ?i?u nï¿½y tr? ??n endpoint chï¿½nh xï¿½c -->
                                             <div class="category-list" style="margin-bottom: 20px;">
                                                 <c:forEach items="${requestScope.category_list}" var="c">
                                                     <div style="margin-bottom: 10px;">
