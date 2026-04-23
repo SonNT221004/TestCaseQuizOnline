@@ -334,20 +334,6 @@ public class LessonDAO extends DBContext {
         return count;
     }
 
-    public int countTotalLessons() {
-        String sql = "SELECT COUNT(*) FROM Lesson";
-        int totalCount = 0;
-        try {
-            PreparedStatement st = connection.prepareStatement(sql);
-            ResultSet rs = st.executeQuery();
-            if (rs.next()) {
-                totalCount = rs.getInt(1); // Lấy giá trị đếm từ cột đầu tiên
-            }
-        } catch (SQLException ex) {
-            System.out.println("Error: " + ex.getMessage());
-        }
-        return totalCount;
-    }
 
     public Lesson getLessonByLessonId(int lessonId) {
         String sql = "SELECT l.*, lt.lesson_type_name, lt2.lesson_topic_name "

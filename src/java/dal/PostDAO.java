@@ -25,7 +25,7 @@ public class PostDAO extends DBContext {
         ResultSet rs;
         ArrayList<Post> post_list = new ArrayList<>();
         try {
-            String strSelect = "SELECT Top 5 * FROM Blog";
+            String strSelect = "SELECT Top 5 * FROM Blog ORDER BY number_of_access DESC";
             stm = connection.prepareStatement(strSelect);
             rs = stm.executeQuery();
             while (rs.next()) {

@@ -18,6 +18,7 @@ import model.Post;
 import model.Slider;
 import model.Subject;
 import model.Package;
+import model.SubjectCategory;
 
 /**
  *
@@ -106,9 +107,9 @@ public class HomepageServlet extends HttpServlet {
             }
         }
 
-        LessonDAO lessonDAO = new LessonDAO();
-        int totalLessons = lessonDAO.countTotalLessons();
-        request.setAttribute("totalLessons", totalLessons);
+        CategoryDAO categoryDAO = new CategoryDAO();
+        List<SubjectCategory> category_list = categoryDAO.getAllCategory();
+        request.setAttribute("category_list", category_list);
 
         QuizDAO quizDAO = new QuizDAO();
         int totalQuizzes = quizDAO.getQuizCount();
