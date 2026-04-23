@@ -103,28 +103,6 @@
 
             <div class="main" >
                 <jsp:include page="navbar.jsp"/>
-                <div style="width: 1900px; margin-left: 1040px; margin-top: 10px">
-                    <button onclick="$('#importModal').modal('show');" class="btn btn-success">Registration Import <i class="align-middle me-2 fas fa-fw fa-file-excel"></i></button>
-                </div>
-                <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="importModalLabel">Import Questions</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <form id="importForm" method="post" action="salerimportregistration" enctype="multipart/form-data">
-                                        <div class="mb-3">
-                                            <label for="fileInput" class="form-label">Select Excel File</label>
-                                            <input type="file" class="form-control" id="fileInput" name="file" accept=".xls,.xlsx" required>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary">Upload</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
@@ -189,12 +167,6 @@
                                         <c:if test="${registration.status_id == 1}">
                                         <td style="width: 120px"><span class="status status-canceled">${requestScope.registrationDAO.getRegistrationStatus(registration.status_id)}</span></td>
                                         </c:if>
-                                    <td style="width: 120px">
-                                        <button type="button" class="btn btn-success" ><a href="registrationdetail?rid=${registration.registration_id}&aid=${registration.account_id}" style="color: white"><i class="align-middle fas fa-edit"></i></a></button>
-                                        <button type="button" onclick="confirmDeletion(${registration.subject_id}, ${registration.account_id})" class="btn btn-danger">
-                                            <i class="align-middle fas fa-trash-alt"></i>
-                                        </button>
-                                    </td>
                                 </tr>
                                 <%id++;%>
                             </c:forEach>

@@ -76,7 +76,7 @@ public class RegistrationDAO extends DBContext {
         ArrayList<Registration> registration_list = new ArrayList<Registration>();
         try {
             String strSelect = "SELECT registration_id, registration_time, account_id, subject_id ,package_id, cost, status_id FROM Registration"
-                    + " WHERE account_id in(SELECT account_id from Account WHERE email LIKE ?)";
+                    + " WHERE account_id in(SELECT account_id from Account WHERE email = ?)";
             String strView = "ALTER VIEW [RegistrationView] AS SELECT registration_id, registration_time, account_id, subject_id ,package_id, cost, status_id FROM Registration"
                     + " WHERE account_id in(SELECT account_id from Account WHERE email LIKE '" + email + "')";
             stm = connection.prepareStatement(strSelect);
