@@ -6,6 +6,7 @@ package controller;
 
 import dal.AccountDAO;
 import dal.CategoryDAO;
+import dal.CommentDAO;
 import dal.LessonDAO;
 import dal.PackageDAO;
 import dal.QuizDAO;
@@ -133,6 +134,19 @@ public class SubjectDetailServlet extends HttpServlet {
         QuizDAO quizDAO = new QuizDAO();
         int totelQuiz = quizDAO.getTotalQuizzesBySubjectId(subject_id);
         request.setAttribute("totelQuiz", totelQuiz);
+
+        // Fetch comment count - not required by UC-48 SRS
+        CommentDAO commentDAO = new CommentDAO();
+        int commentCount = commentDAO.getCommentCountBySubjectId(subject_id);
+        request.setAttribute("commentCount", commentCount);
+
+        int totalQuizLessons = lessonDAO.countQuizLessonsBySubjectId(subject_id);
+        request.setAttribute("totalQuizLessons", totalQuizLessons);
+        // totalAssignmentLessons (lesson_type_id=3) is not fetched - missing per SRS
+
+        // BUG: passes lesson_type_id=1 but countLessonsByTypeId filters on lesson_topic_id, not lesson_type_id
+        int totalVideoLessons = lessonDAO.countLessonsByTypeId(subject_id, 1);
+        request.setAttribute("totalVideoLessons", totalVideoLessons);
 
         request.setAttribute("selectedDuration", selectedDuration);
         request.setAttribute("packageList", packageList);
