@@ -66,17 +66,17 @@ public class resetPasswordServlet extends HttpServlet {
             TokenForgetPassword tokenForgetPassword = myTokenDAO.getTokenPassword(token);
             resetService service = new resetService();
             if(tokenForgetPassword == null) {
-                request.setAttribute("mess", "token invalid");
+                request.setAttribute("mess", "token not found");
                 request.getRequestDispatcher("common/requestPassword.jsp").forward(request, response);
                 return;
             }
             if(tokenForgetPassword.isIsUsed()) {
-                request.setAttribute("mess", "token is used");
+                request.setAttribute("mess", "token was used");
                 request.getRequestDispatcher("common/requestPassword.jsp").forward(request, response);
                 return;
             }
             if(service.isExpireTime(tokenForgetPassword.getExpiryTime())) {
-                request.setAttribute("mess", "token is expiry time");
+                request.setAttribute("mess", "token expired");
                 request.getRequestDispatcher("common/requestPassword.jsp").forward(request, response);
                 return;
             }
@@ -104,7 +104,7 @@ public class resetPasswordServlet extends HttpServlet {
         String confirmPassword = request.getParameter("confirm_password");
         //validate password...
         if(!password.equals(confirmPassword)) {
-            request.setAttribute("mess", "Confirm password must as same as password");
+            request.setAttribute("mess", "Confirm password not match");
             request.setAttribute("email", email);
             request.getRequestDispatcher("common/resetPassword.jsp").forward(request, response);
             return;
@@ -124,7 +124,7 @@ public class resetPasswordServlet extends HttpServlet {
             request.getRequestDispatcher("requestPassword.jsp").forward(request, response);
             return;
         }
-        if (service.isExpireTime(tokenForgetPassword.getExpiryTime())) {
+        if (service.isExpireTime(tokenForgetPassword.getExpiryTime().minusMinutes(20))) {
             request.setAttribute("mess", "Token is expiry time");
             request.getRequestDispatcher("common/requestPassword.jsp").forward(request, response);
             return;
@@ -135,6 +135,12 @@ public class resetPasswordServlet extends HttpServlet {
         tokenForgetPassword.setIsUsed(true);
         int account_id=myTokenDAO.getTokenAccount_id(tokenStr);
         Account myAccount =myAccountDAO.getAccountById(account_id);
+        if(password.equals(myAccount.getPassword())) {
+            request.setAttribute("mess", "Password can not be like the old password");
+            request.setAttribute("email", email);
+            request.getRequestDispatcher("common/resetPassword.jsp").forward(request, response);
+            return;
+        }
         myAccountDAO.updatePassword(password,myAccount );
         myTokenDAO.updateStatus(tokenForgetPassword);
 
