@@ -74,10 +74,8 @@ public class SubjectListServlet extends HttpServlet {
         RegistrationDAO registerDAO = new RegistrationDAO();
         SubjectDAO mySubjectDAO = new SubjectDAO();
         HttpSession session = request.getSession(false);
-        // Lấy đối tượng người dùng từ session
-        Account user = (Account) session.getAttribute("user");
-        if (session != null) {
-            if (user == null) {
+        Account user = (session != null) ? (Account) session.getAttribute("user") : null;
+        if (user == null) {
                 List<Subject> subject_list = new ArrayList<>();
 
                 List<Subject> featuredSubjects = mySubjectDAO.getFeaturedSubjects();
@@ -126,60 +124,56 @@ public class SubjectListServlet extends HttpServlet {
                 request.setAttribute("selectedPackageModel", selectedPackageModel);
 
                 request.getRequestDispatcher("common/subject_list.jsp").forward(request, response);
-                return;
+        } else {
+            int account_id = user.getAccount_id();
+            List<Subject> subject_list = new ArrayList<>();
+
+            List<Subject> featuredSubjects = mySubjectDAO.getFeaturedSubjects();
+            request.setAttribute("featuredSubjects", featuredSubjects);
+            subject_list = mySubjectDAO.getSubject();
+
+            if (keyword != null && !keyword.trim().isEmpty()) {
+                subject_list = mySubjectDAO.searchSubjects(keyword);
             } else {
-                int account_id = user.getAccount_id();
-                List<Subject> subject_list = new ArrayList<>();
-
-                List<Subject> featuredSubjects = mySubjectDAO.getFeaturedSubjects();
-                request.setAttribute("featuredSubjects", featuredSubjects);
-                subject_list = mySubjectDAO.getSubject();
-
-                if (keyword != null && !keyword.trim().isEmpty()) {
-                    subject_list = mySubjectDAO.searchSubjects(keyword);
-                } else {
-                    if (sort != null && sort.equals("featured")) {
-                        subject_list = mySubjectDAO.getFeaturedSubjects();
-                    } else if (sort != null && sort.equals("latest")) {
-                        subject_list = mySubjectDAO.getLatestSubjects();
-                    } else if (sort != null && sort.equals("oldest")) {
-                        subject_list = mySubjectDAO.getOldestSubjects();
-                    }
+                if (sort != null && sort.equals("featured")) {
+                    subject_list = mySubjectDAO.getFeaturedSubjects();
+                } else if (sort != null && sort.equals("latest")) {
+                    subject_list = mySubjectDAO.getLatestSubjects();
+                } else if (sort != null && sort.equals("oldest")) {
+                    subject_list = mySubjectDAO.getOldestSubjects();
                 }
-
-                request.setAttribute("subject_list", subject_list);
-                request.setAttribute("subjectDAO", mySubjectDAO);
-
-                CategoryDAO myCategoryDAO = new CategoryDAO();
-                List<Category> category_list = myCategoryDAO.getCategory();
-                request.setAttribute("category_list", category_list);
-
-                PackageDAO packageDAO = new PackageDAO();
-                List<model.Package> packageList = packageDAO.getAllPackage1();
-                String selectedDuration = request.getParameter("courseDuration");
-                model.Package selectedPackageModel = packageList.get(0);
-                if (selectedDuration != null) {
-                    try {
-                        int duration = Integer.parseInt(selectedDuration);
-                        for (model.Package pkg : packageList) {
-                            if (pkg.getDuration() == duration) {
-                                selectedPackageModel = pkg;
-                                break;
-                            }
-                        }
-                    } catch (NumberFormatException e) {
-                        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid course duration.");
-                        return;
-                    }
-                }
-                request.setAttribute("pkgDAO", packageDAO);
-
-                request.setAttribute("selectedDuration", selectedDuration);
-                request.setAttribute("selectedPackageModel", selectedPackageModel);
-                request.getRequestDispatcher("customer/subject_list.jsp").forward(request, response);
             }
-        }
 
+            request.setAttribute("subject_list", subject_list);
+            request.setAttribute("subjectDAO", mySubjectDAO);
+
+            CategoryDAO myCategoryDAO = new CategoryDAO();
+            List<Category> category_list = myCategoryDAO.getCategory();
+            request.setAttribute("category_list", category_list);
+
+            PackageDAO packageDAO = new PackageDAO();
+            List<model.Package> packageList = packageDAO.getAllPackage1();
+            String selectedDuration = request.getParameter("courseDuration");
+            model.Package selectedPackageModel = packageList.get(0);
+            if (selectedDuration != null) {
+                try {
+                    int duration = Integer.parseInt(selectedDuration);
+                    for (model.Package pkg : packageList) {
+                        if (pkg.getDuration() == duration) {
+                            selectedPackageModel = pkg;
+                            break;
+                        }
+                    }
+                } catch (NumberFormatException e) {
+                    response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid course duration.");
+                    return;
+                }
+            }
+            request.setAttribute("pkgDAO", packageDAO);
+            request.setAttribute("selectedDuration", selectedDuration);
+            request.setAttribute("selectedPackageModel", selectedPackageModel);
+            request.getRequestDispatcher("customer/subject_list.jsp").forward(request, response);
+        }
     }
 
     /**
