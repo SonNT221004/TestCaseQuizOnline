@@ -221,7 +221,7 @@ public class SubjectDAO extends DBContext {
 
     public ArrayList<Subject> searchSubjects(String keyword) {
         ArrayList<Subject> subjects = new ArrayList<>();
-        String sql = "SELECT * FROM Subject WHERE subject_name LIKE ? OR description LIKE ?";
+        String sql = "SELECT * FROM Subject WHERE (subject_name LIKE ? OR description LIKE ?) AND status = 1";
 
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             String searchKeyword = "%" + keyword + "%";

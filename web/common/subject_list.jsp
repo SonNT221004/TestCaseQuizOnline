@@ -127,31 +127,36 @@
 
 
                                     <!-- Subject list -->
-                                    <c:forEach items="${requestScope.subject_list}" var="c">
-                                        <c:if test="${param.keyword == null || param.keyword == '' || c.description.toLowerCase().contains(param.keyword.toLowerCase())}">
-                                            <div class="blog-post blog-md clearfix">
-                                                <div class="ttr-post-media">
-                                                    <a href="subject_details?subject_id=${c.subjectId}"><img src="${c.thumbnail}" alt=""></a>
-                                                </div>
-                                                <div class="ttr-post-info">
-                                                    <ul class="media-post">
-                                                        <li><i class="fa fa-calendar"></i>${c.createdDate}</li>
-                                                        <li><b>${c.tagline}</b></li>
-                                                    </ul>
-                                                    <h5 class="post-title"><a href="subject_details?subject_id=${c.subjectId}">${c.subjectName}</a></h5>
-                                                    <p>${c.description}</p>
-                                                    <div class="post-extra">                                                                                                              
-                                                        <c:if test="${not empty selectedPackageModel}">
-                                                            <del>${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).listPrice}$</del>
-                                                            <h4 class="price">${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).salePrice}$</h4>
-                                                        </c:if>
-                                                        <div style="margin-left: 50px;"></div>
-                                                        <a href="login.jsp" class="btn btn-primary">Register</a>
+                                    <c:choose>
+                                        <c:when test="${empty requestScope.subject_list}">
+                                            <p>No results found</p>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <c:forEach items="${requestScope.subject_list}" var="c">
+                                                <div class="blog-post blog-md clearfix">
+                                                    <div class="ttr-post-media">
+                                                        <a href="subject_details?subject_id=${c.subjectId}"><img src="${c.thumbnail}" alt=""></a>
+                                                    </div>
+                                                    <div class="ttr-post-info">
+                                                        <ul class="media-post">
+                                                            <li><i class="fa fa-calendar"></i>${c.createdDate}</li>
+                                                            <li><b>${c.tagline}</b></li>
+                                                        </ul>
+                                                        <h5 class="post-title"><a href="subject_details?subject_id=${c.subjectId}">${c.subjectName}</a></h5>
+                                                        <p>${c.description}</p>
+                                                        <div class="post-extra">
+                                                            <c:if test="${not empty selectedPackageModel}">
+                                                                <del>${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).listPrice}$</del>
+                                                                <h4 class="price">${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).salePrice}$</h4>
+                                                            </c:if>
+                                                            <div style="margin-left: 50px;"></div>
+                                                            <a href="login.jsp" class="btn btn-primary">Register</a>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </c:if>
-                                    </c:forEach>
+                                            </c:forEach>
+                                        </c:otherwise>
+                                    </c:choose>
 
                                     <!-- Pagination start -->
                                     <div class="col-lg-12 m-b20">
@@ -197,7 +202,7 @@
                                             </div>
                                             <br>
                                             <!-- Danh sÃ¡ch cÃ¡c categories -->
-                                            <form role="search" method="get" action="searchByCategory" id="category_form"> <!-- ??m b?o ?i?u này tr? ??n endpoint chính xác -->
+                                            <form role="search" method="get" action="searchByCategory" id="category_form"> <!-- ??m b?o ?i?u nï¿½y tr? ??n endpoint chï¿½nh xï¿½c -->
                                                 <div class="category-list" style="margin-bottom: 20px;">
                                                     <c:forEach items="${requestScope.category_list}" var="c">
                                                         <div style="margin-bottom: 10px;">

@@ -92,39 +92,44 @@
 
 
                                     <!-- Subject list -->
-                                    <c:forEach items="${requestScope.subject_list}" var="c">
-                                        <c:if test="${param.keyword == null || param.keyword == '' || c.description.toLowerCase().contains(param.keyword.toLowerCase())}">
-                                            <form action="customerregistersubject" >
-                                                <div class="blog-post blog-md clearfix">
-                                                    <div class="ttr-post-media">
-                                                        <a href="subject_details?subject_id=${c.subjectId}"><img src="${c.thumbnail}" alt=""></a>
-                                                    </div>
-                                                    <div class="ttr-post-info">
-                                                        <ul class="media-post">
-                                                            <li><i class="fa fa-calendar"></i>${c.createdDate}</li>
-                                                            <li><b>${c.tagline}</b></li>
-                                                        </ul>
-                                                        <h5 class="post-title"><a href="subject_details?subject_id=${c.subjectId}">${c.subjectName}</a></h5>
-                                                        <p>${c.description}</p>
-                                                        <div class="post-extra">
-                                                            <c:if test="${not empty selectedPackageModel}">
-                                                                <del>${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).listPrice}$</del>
-                                                                <h4 class="price">${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).salePrice}$</h4>
-                                                            </c:if>
-                                                            <div style="margin-left: 50px;"></div>
-                                                            <c:if test="${requestScope.subjectDAO.HasSubjectNotBeenInteract(sessionScope.user.account_id,c.subjectId)}">
-                                                                <button type="submit" class="btn btn-primary">Register</button>
-                                                            </c:if>
+                                    <c:choose>
+                                        <c:when test="${empty requestScope.subject_list}">
+                                            <p>No results found</p>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <c:forEach items="${requestScope.subject_list}" var="c">
+                                                <form action="customerregistersubject" >
+                                                    <div class="blog-post blog-md clearfix">
+                                                        <div class="ttr-post-media">
+                                                            <a href="subject_details?subject_id=${c.subjectId}"><img src="${c.thumbnail}" alt=""></a>
+                                                        </div>
+                                                        <div class="ttr-post-info">
+                                                            <ul class="media-post">
+                                                                <li><i class="fa fa-calendar"></i>${c.createdDate}</li>
+                                                                <li><b>${c.tagline}</b></li>
+                                                            </ul>
+                                                            <h5 class="post-title"><a href="subject_details?subject_id=${c.subjectId}">${c.subjectName}</a></h5>
+                                                            <p>${c.description}</p>
+                                                            <div class="post-extra">
+                                                                <c:if test="${not empty selectedPackageModel}">
+                                                                    <del>${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).listPrice}$</del>
+                                                                    <h4 class="price">${pkgDAO.getListPackageBySubjectID(c.subjectId).get(0).salePrice}$</h4>
+                                                                </c:if>
+                                                                <div style="margin-left: 50px;"></div>
+                                                                <c:if test="${requestScope.subjectDAO.HasSubjectNotBeenInteract(sessionScope.user.account_id,c.subjectId)}">
+                                                                    <button type="submit" class="btn btn-primary">Register</button>
+                                                                </c:if>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <input type="text" hidden value="${sessionScope.user.account_id}" name="account_id">
-                                                <input type="text" hidden value="${c.subjectId}" name="subject_id">
-                                                <input type="text" hidden value="${selectedPackageModel.listPrice}" name="list_price">
-                                                <input type="text" hidden value="${selectedPackageModel.salePrice}" name="sale_price">
-                                            </form>
-                                        </c:if>
-                                    </c:forEach>
+                                                    <input type="text" hidden value="${sessionScope.user.account_id}" name="account_id">
+                                                    <input type="text" hidden value="${c.subjectId}" name="subject_id">
+                                                    <input type="text" hidden value="${selectedPackageModel.listPrice}" name="list_price">
+                                                    <input type="text" hidden value="${selectedPackageModel.salePrice}" name="sale_price">
+                                                </form>
+                                            </c:forEach>
+                                        </c:otherwise>
+                                    </c:choose>
                                     <!-- Pagination END -->
                                 </div>
                                 <!-- Left part END -->
@@ -158,8 +163,8 @@
                                                 </form>
                                             </div>
                                             <br>
-                                            <!-- Danh sách các categories -->
-                                            <form role="search" method="get" action="searchByCategory" id="category_form"> <!-- ??m b?o ?i?u này tr? ??n endpoint chính xác -->
+                                            <!-- Danh sï¿½ch cï¿½c categories -->
+                                            <form role="search" method="get" action="searchByCategory" id="category_form"> <!-- ??m b?o ?i?u nï¿½y tr? ??n endpoint chï¿½nh xï¿½c -->
                                                 <div class="category-list" style="margin-bottom: 20px;">
                                                     <c:forEach items="${requestScope.category_list}" var="c">
                                                         <div style="margin-bottom: 10px;">
@@ -175,7 +180,7 @@
                                         <div class="widget recent-posts-entry">
                                             <h6 class="widget-title">Featured Subjects</h6>
                                             <div class="widget-post-bx">
-                                                <!-- thêm danh sách các bài subject hot nhat-->
+                                                <!-- thï¿½m danh sï¿½ch cï¿½c bï¿½i subject hot nhat-->
                                                 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
                                                 <c:forEach items="${requestScope.featuredSubjects}" var="c">
                                                     <div class="widget-post clearfix">
@@ -302,7 +307,7 @@
             }
 
 
-            // ?óng pop-up khi nh?n ra ngoài
+            // ?ï¿½ng pop-up khi nh?n ra ngoï¿½i
             window.onclick = function (event) {
                 if (event.target === loginPopup) {
                     loginPopup.style.display = 'none';
