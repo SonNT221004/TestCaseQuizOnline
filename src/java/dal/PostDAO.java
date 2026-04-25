@@ -118,7 +118,7 @@ public class PostDAO extends DBContext {
 
     public ArrayList<Post> searchPosts(String keyword) {
         ArrayList<Post> filteredPosts = new ArrayList<>();
-        String query = "SELECT * FROM Blog WHERE blog_title LIKE ? OR blog_content LIKE ?"; // Tìm kiếm theo tiêu đề hoặc nội dung
+        String query = "SELECT * FROM Blog WHERE (blog_title LIKE ? OR blog_content LIKE ?) AND status = 1 AND isFeatured = 1";
 
         try (PreparedStatement stmt = connection.prepareStatement(query)) {
             stmt.setString(1, "%" + keyword + "%");

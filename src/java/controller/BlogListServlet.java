@@ -121,8 +121,7 @@ public class BlogListServlet extends HttpServlet {
                 request.getRequestDispatcher("customer/blog_list.jsp").forward(request, response);
             }
         } else {
-            // If session is null, handle accordingly (e.g., redirect to login)
-            response.sendRedirect("login.jsp");
+            response.sendRedirect("login");
         }
     }
 
