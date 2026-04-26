@@ -91,7 +91,7 @@ public class SalerDashBoardServlet extends HttpServlet {
          //Total revenue
         double total_revenue=myRegistrationDAO.getAllMonthRevenue();
         request.setAttribute("total_revenue",total_revenue);
-        
+
         //Total user
         int total_user=myRegistrationDAO.getAllUser();
         request.setAttribute("total_user",total_user);
